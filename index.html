@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Invitation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Great+Vibes&family=Noto+Sans+KR:wght@300;400;500;700&display=swap"
+    rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            burgundy: '#960018',
+            'burgundy-light': '#C41E3A',
+            cream: '#FFFCF8',
+            charcoal: '#2D2D2D',
+          },
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'sans-serif'],
+            casual: ['"Gowun Dodum"', 'sans-serif'],
+            script: ['"Great Vibes"', 'cursive'],
+          },
+          boxShadow: {
+            'soft': '0 10px 40px -10px rgba(150, 0, 24, 0.1)',
+            'card': '0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .cutout-top {
+      mask-image: radial-gradient(circle at top center, transparent 20px, black 21px);
+      -webkit-mask-image: radial-gradient(circle at top center, transparent 20px, black 21px);
+    }
+
+    .bg-paper-texture {
+      background-color: #fcfbf9;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.08'/%3E%3C/svg%3E");
+    }
+
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+  <link rel="stylesheet" href="/index.css">
+</head>
+
+<body class="bg-stone-50">
+  <!-- Root Container -->
+  <div id="app"
+    class="min-h-screen bg-paper-texture font-sans text-charcoal overflow-hidden mx-auto max-w-[480px] shadow-2xl relative pb-20">
+
+    <!-- Background Lines -->
+    <div class="absolute inset-0 w-full h-full pointer-events-none overflow-hidden z-0">
+      <svg class="absolute w-full h-full min-h-[2000px] top-0 left-0 text-burgundy opacity-30" viewBox="0 0 400 2000"
+        fill="none" preserveAspectRatio="none">
+        <path d="M200 0 L 200 50 C 200 100, 50 120, 50 200" stroke="currentColor" stroke-width="1.5" />
+        <path d="M50 200 C 50 350, 350 450, 350 600 C 350 750, 50 850, 50 950" stroke="currentColor"
+          stroke-width="1.5" />
+        <path d="M50 950 C 50 1050, 350 1100, 350 1200" stroke="currentColor" stroke-width="1.5" />
+        <path d="M350 1200 C 350 1300, 100 1350, 100 1450" stroke="currentColor" stroke-width="1.5" />
+        <path d="M100 1450 C 100 1600, 200 1700, 200 1800 L 200 2000" stroke="currentColor" stroke-width="1.5" />
+      </svg>
+    </div>
+
+    <!-- Floating Music -->
+    <button id="musicToggle"
+      class="fixed top-4 right-4 z-50 p-3 rounded-full shadow-lg backdrop-blur-sm transition-colors duration-300 bg-white/80 text-burgundy">
+      <i data-lucide="music" class="w-5 h-5"></i>
+    </button>
+
+    <!-- Hero Section -->
+    <section class="relative pt-8 pb-12 px-6 flex flex-col items-center fade-in-section">
+      <div class="z-20 text-center mb-[-10px] transform -rotate-3 transition-all duration-1000 ease-out" id="heroTitle">
+        <h1 class="font-script text-6xl text-burgundy">Marry Me</h1>
+        <p class="font-casual text-sm text-burgundy/80 mt-1 uppercase tracking-widest font-bold">We Are Getting Married
+        </p>
+      </div>
+
+      <!-- Hero Image -->
+      <div
+        class="relative w-full aspect-[3/4] rounded-t-full rounded-b-[100px] overflow-hidden shadow-card border-4 border-white z-10 mt-6 bg-gray-200"
+        id="heroSlider">
+        <img src="./imges/main.jpg" alt="Wedding Main" class="absolute inset-0 w-full h-full object-cover" />
+      </div>
+
+      <div class="mt-16 text-center relative w-full fade-in-section">
+        <!-- Ribbon Bow SVG -->
+        <svg class="absolute -top-12 left-1/2 transform -translate-x-1/2 opacity-80 text-burgundy" width="80"
+          height="50" viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round">
+          <path d="M50 30 C 30 10, 10 10, 10 35 C 10 45, 30 50, 50 30" />
+          <path d="M50 30 C 70 10, 90 10, 90 35 C 90 45, 70 50, 50 30" />
+          <path d="M50 35 L 30 60" />
+          <path d="M50 35 L 70 60" />
+          <circle cx="50" cy="30" r="4" fill="currentColor" stroke="none" />
+        </svg>
+
+        <div class="font-casual text-charcoal pt-4">
+          <p class="text-xl font-bold mb-8 text-burgundy tracking-widest">결혼합니다.</p>
+          <div class="space-y-6 text-sm leading-7 text-gray-600 mb-10">
+            <p>범식과 다혜는<br />서로의 하루가 되어<br />같은 길을 걷기로 했습니다.</p>
+            <p>지금까지 보내주신<br />따뜻한 마음에 감사드리며,<br />소중한 분들을 모시고<br />그 시작을 함께 나누고자 합니다.</p>
+            <p>귀한 걸음으로<br />저희의 앞날을<br />축복해 주시면 감사하겠습니다.</p>
+          </div>
+
+          <!-- Parents -->
+          <div class="flex flex-col gap-5 items-center justify-center">
+            <div class="flex items-center gap-3">
+              <div class="text-right text-sm leading-relaxed text-gray-700">
+                <span class="block">박영준</span>
+                <span class="block">양경화</span>
+              </div>
+              <div class="text-left flex items-center">
+                <span class="text-gray-400 text-xs mr-2">의 장남</span>
+                <span class="font-bold text-lg text-burgundy">범식</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="text-right text-sm leading-relaxed text-gray-700">
+                <span class="block">현주원</span>
+                <span class="block">이영희</span>
+              </div>
+              <div class="text-left flex items-center">
+                <span class="text-gray-400 text-xs mr-2">의 장녀</span>
+                <span class="font-bold text-lg text-burgundy">다혜</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calendar -->
+    <section class="px-6 py-8 fade-in-section">
+      <div class="relative border-t border-b border-burgundy/10 py-10">
+        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white px-4 text-burgundy">
+          <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+        </div>
+        <div class="grid grid-cols-7 gap-y-2 text-center" id="calendarGrid">
+          <!-- Injected via JS -->
+        </div>
+        <div class="text-center mt-6">
+          <p class="font-script text-2xl text-burgundy">April 2026</p>
+          <p class="font-casual text-xs text-gray-400 mt-1">SATURDAY 11:00 AM</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="py-12 relative fade-in-section">
+      <div class="text-center mb-6 relative">
+        <!-- Ribbon Bow SVG -->
+        <svg class="mx-auto mb-2 opacity-60 text-burgundy" width="80" height="50" viewBox="0 0 100 60" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M50 30 C 30 10, 10 10, 10 35 C 10 45, 30 50, 50 30" />
+          <path d="M50 30 C 70 10, 90 10, 90 35 C 90 45, 70 50, 50 30" />
+          <path d="M50 35 L 30 60" />
+          <path d="M50 35 L 70 60" />
+          <circle cx="50" cy="30" r="4" fill="currentColor" stroke="none" />
+        </svg>
+        <h2 class="font-script text-4xl text-burgundy">Our Moments</h2>
+      </div>
+      <div id="galleryScroll" class="flex overflow-x-auto px-6 gap-4 no-scrollbar pb-4" style="scroll-behavior: auto;">
+        <!-- Images injected via JS -->
+      </div>
+      <p class="text-center text-xs text-gray-400 mt-4 font-casual animate-pulse">↔ 사진이 자동으로 움직입니다. 클릭하여 확대하세요.</p>
+    </section>
+
+    <!-- Location -->
+    <section class="px-6 py-8 fade-in-section">
+      <div class="bg-white rounded-3xl shadow-card relative overflow-hidden">
+        <div class="bg-burgundy h-16 relative w-full cutout-top">
+          <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-white rounded-full"></div>
+        </div>
+        <div class="px-8 pb-8 pt-6 text-center">
+          <h2 class="font-script text-3xl text-burgundy mb-4">Location</h2>
+          <p class="font-casual font-bold text-lg text-charcoal">대전 메종드보네르</p>
+          <p class="font-casual text-sm text-gray-500 mb-6">대전 서구 한밭대로 797</p>
+          <a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EB%A9%94%EC%A2%85%EB%93%9C%EB%B3%B4%EB%84%A4%EB%A5%B4"
+            target="_blank"
+            class="block w-full py-3 bg-burgundy text-white rounded-full font-casual text-sm hover:bg-burgundy-light transition-colors shadow-lg shadow-burgundy/20 mb-6">
+            지도로 위치 확인하기
+          </a>
+          <div class="text-left space-y-4 border-t border-gray-100 pt-6">
+            <h3 class="font-casual font-bold text-burgundy text-center mb-4">오시는 길</h3>
+            <div class="flex items-start gap-3">
+              <div class="bg-gray-100 p-2 rounded-full text-burgundy shrink-0">
+                <i data-lucide="train" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">지하철</p>
+                <p class="text-xs text-gray-600 mt-1">정부청사역 하차후 4번출구</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="bg-gray-100 p-2 rounded-full text-burgundy shrink-0">
+                <i data-lucide="bus" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <p class="font-bold text-sm text-gray-800">버스</p>
+                <div class="text-xs text-gray-600 mt-1 space-y-1">
+                  <p><span class="font-bold text-gray-500 mr-1">동부터미널</span> 102</p>
+                  <p><span className="font-bold text-gray-500 mr-1">대전역</span> 102, 605, 606</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Requests -->
+    <section class="px-6 pb-24 fade-in-section">
+      <h2 class="font-script text-3xl text-center text-burgundy mb-8">Requests</h2>
+      <div class="grid gap-6">
+        <div class="bg-[#A52A2A] rounded-3xl p-6 text-white relative overflow-hidden shadow-card">
+          <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-10 h-10 bg-white rounded-full"></div>
+          <div class="mt-6 text-center relative z-10">
+            <div class="font-script text-2xl mb-2">Gift</div>
+            <p class="font-casual text-xs opacity-90 leading-relaxed mb-4">
+              축하의 마음을 전하고 싶으신 분들을 위해<br />
+              계좌번호를 안내해 드립니다.
+            </p>
+            <button id="openAccountModal"
+              class="bg-white/20 hover:bg-white/30 px-6 py-2 rounded-full text-xs font-casual transition-colors border border-white/30">
+              마음 전하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <div class="text-center pb-24 px-6 relative fade-in-section">
+      <!-- Ribbon Bow -->
+      <svg class="mx-auto mb-4 opacity-50 text-burgundy" width="80" height="50" viewBox="0 0 100 60" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M50 30 C 30 10, 10 10, 10 35 C 10 45, 30 50, 50 30" />
+        <path d="M50 30 C 70 10, 90 10, 90 35 C 90 45, 70 50, 50 30" />
+        <path d="M50 35 L 30 60" />
+        <path d="M50 35 L 70 60" />
+        <circle cx="50" cy="30" r="4" fill="currentColor" stroke="none" />
+      </svg>
+      <p class="font-script text-3xl text-burgundy">Beomsik & Dahye</p>
+      <p class="text-[10px] text-gray-400 mt-2 tracking-widest uppercase">Thank you for coming</p>
+    </div>
+
+    <!-- Sticky Bar -->
+    <div
+      class="fixed bottom-0 left-0 w-full max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-gray-100 p-3 z-40 flex gap-2">
+      <button onclick="alert('신랑측 연락처 기능은 연동되지 않았습니다.')"
+        class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-full text-sm font-casual font-bold hover:bg-gray-200 transition-colors">
+        신랑측 연락
+      </button>
+      <button onclick="alert('신부측 연락처 기능은 연동되지 않았습니다.')"
+        class="flex-1 bg-burgundy text-white py-3 rounded-full text-sm font-casual font-bold hover:bg-burgundy-light transition-colors shadow-lg shadow-burgundy/20">
+        신부측 연락
+      </button>
+    </div>
+
+    <!-- Account Modal -->
+    <div id="accountModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
+      <div class="absolute inset-0 bg-black/40 backdrop-blur-sm" id="closeAccountModalOverlay"></div>
+      <div
+        class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl relative z-10 transform transition-all duration-300 scale-95 opacity-0"
+        id="accountModalContent">
+        <div
+          class="absolute -top-6 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-burgundy rounded-full flex items-center justify-center text-white border-4 border-white shadow-lg">
+          <i data-lucide="gift" class="w-5 h-5"></i>
+        </div>
+        <button id="closeAccountModalBtn" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+          <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <h3 class="font-casual text-2xl text-burgundy mb-6 text-center mt-4">마음 전하실 곳</h3>
+        <div class="space-y-4" id="bankAccountsList">
+          <!-- Injected -->
+        </div>
+        <div class="mt-6 text-center text-xs text-gray-400 font-casual">
+          축하의 마음 감사히 간직하겠습니다.
+        </div>
+      </div>
+    </div>
+
+    <!-- Gallery Modal -->
+    <div id="galleryModal"
+      class="fixed inset-0 z-[200] hidden items-center justify-center bg-black/95 backdrop-blur-sm">
+      <button id="closeGalleryModal" class="absolute top-6 right-6 text-white/70 hover:text-white z-50 p-2">
+        <i data-lucide="x" class="w-8 h-8"></i>
+      </button>
+      <button id="prevGallery" class="absolute left-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-4 z-50">
+        <i data-lucide="chevron-left" class="w-10 h-10"></i>
+      </button>
+      <button id="nextGallery"
+        class="absolute right-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-white p-4 z-50">
+        <i data-lucide="chevron-right" class="w-10 h-10"></i>
+      </button>
+
+      <div class="relative w-full max-w-lg h-full flex items-center justify-center p-4">
+        <img id="galleryModalImage" src="" alt="Gallery Fullscreen"
+          class="max-w-full max-h-[80vh] object-contain rounded-lg shadow-2xl transition-transform duration-300">
+      </div>
+      <div id="galleryCounter" class="absolute bottom-10 left-0 w-full text-center text-white/50 font-casual text-sm">
+        1 / 1
+      </div>
+    </div>
+
+  </div>
+
+  <!-- JS Logic -->
+  <script>
+    // --- Data ---
+    const WEDDING_DATE = new Date(2026, 3, 4);
+    const GALLERY_IMAGES = [
+      "./imges/1.jpg",
+      "./imges/2.jpg",
+      "./imges/3.jpg",
+      "./imges/4.jpg",
+      "./imges/5.jpg",
+      "./imges/6.jpg",
+      "./imges/7.jpg",
+      "./imges/8.jpg",
+      "./imges/9.jpg",
+      "./imges/10.jpg",
+      "./imges/11.jpg",
+      "./imges/12.jpg",
+      "./imges/13.jpg",
+      "./imges/14.jpg",
+      "./imges/15.jpg",
+      "./imges/16.jpg",
+      "./imges/17.jpg",
+    ];
+    const BANK_ACCOUNTS = [
+      { relation: "신랑", holder: "박범식", bank: "우리은행", accountNumber: "1002766918931" },
+      { relation: "신부", holder: "현다혜", bank: "카카오뱅크", accountNumber: "3333073121011" },
+    ];
+    const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+
+    // --- Init Icons ---
+    lucide.createIcons();
+
+    // --- Calendar Generation ---
+    const calendarGrid = document.getElementById('calendarGrid');
+    for (let i = 0; i < 7; i++) {
+      const d = new Date(WEDDING_DATE);
+      d.setDate(WEDDING_DATE.getDate() - 3 + i);
+      const isWeddingDay = d.getDate() === WEDDING_DATE.getDate();
+
+      const div = document.createElement('div');
+      div.className = "flex flex-col items-center gap-2";
+
+      let heartHtml = '';
+      if (isWeddingDay) {
+        heartHtml = `<div class="absolute inset-0 text-burgundy opacity-20 transform scale-150">
+               <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M50 85 C 20 70 0 50 0 30 C 0 10 20 0 50 20 C 80 0 100 10 100 30 C 100 50 80 70 50 85 Z" /></svg>
+           </div>`;
+      }
+
+      div.innerHTML = `
+           <span class="text-[10px] font-bold ${isWeddingDay ? 'text-burgundy' : 'text-gray-400'}">${DAYS_OF_WEEK[d.getDay()]}</span>
+           <div class="relative flex items-center justify-center w-8 h-8">
+             <span class="relative z-10 font-casual font-bold text-lg ${isWeddingDay ? 'text-burgundy' : 'text-gray-600'}">${d.getDate()}</span>
+             ${heartHtml}
+           </div>
+         `;
+      calendarGrid.appendChild(div);
+    }
+
+    // --- Gallery Scroll ---
+    const galleryScroll = document.getElementById('galleryScroll');
+    // Fill Gallery
+    GALLERY_IMAGES.forEach((src, idx) => {
+      const div = document.createElement('div');
+      div.className = "flex-none w-60 aspect-[3/4] rounded-[30px] overflow-hidden shadow-lg relative group cursor-pointer";
+      div.onclick = () => openGallery(idx);
+      div.innerHTML = `<img src="${src}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"><div class="absolute inset-0 border border-black/5 rounded-[30px]"></div>`;
+      galleryScroll.appendChild(div);
+    });
+    // Add duplicates for loop illusion
+    GALLERY_IMAGES.slice(0, 2).forEach((src, idx) => {
+      const div = document.createElement('div');
+      div.className = "flex-none w-60 aspect-[3/4] rounded-[30px] overflow-hidden shadow-lg relative grayscale opacity-50 cursor-pointer";
+      div.onclick = () => openGallery(idx); // Duplicates open original index
+      div.innerHTML = `<img src="${src}" class="w-full h-full object-cover">`;
+      galleryScroll.appendChild(div);
+    });
+
+    // Auto Scroll Logic
+    let scrollSpeed = 0.5;
+    function autoScroll() {
+      if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth / 2 && galleryScroll.scrollWidth > 1000) {
+        // Simple reset if needed, but exact loop logic is complex. 
+        // Current React code just resets to 0 when end reached.
+        if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth - galleryScroll.clientWidth) {
+          galleryScroll.scrollLeft = 0;
+        } else {
+          galleryScroll.scrollLeft += scrollSpeed;
+        }
+      } else {
+        if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth - galleryScroll.clientWidth) {
+          galleryScroll.scrollLeft = 0;
+        } else {
+          galleryScroll.scrollLeft += scrollSpeed;
+        }
+      }
+      requestAnimationFrame(autoScroll);
+    }
+    setTimeout(() => requestAnimationFrame(autoScroll), 2000);
+
+    // --- Gallery Modal ---
+    const galleryModal = document.getElementById('galleryModal');
+    const galleryModalImage = document.getElementById('galleryModalImage');
+    const galleryCounter = document.getElementById('galleryCounter');
+    let currentGalleryIndex = 0;
+
+    function openGallery(index) {
+      currentGalleryIndex = index;
+      updateGalleryImage();
+      galleryModal.classList.remove('hidden');
+      galleryModal.classList.add('flex');
+    }
+
+    function closeGallery() {
+      galleryModal.classList.add('hidden');
+      galleryModal.classList.remove('flex');
+    }
+
+    function updateGalleryImage() {
+      galleryModalImage.src = GALLERY_IMAGES[currentGalleryIndex];
+      galleryCounter.textContent = `${currentGalleryIndex + 1} / ${GALLERY_IMAGES.length}`;
+    }
+
+    document.getElementById('closeGalleryModal').onclick = closeGallery;
+    document.getElementById('prevGallery').onclick = (e) => { e.stopPropagation(); currentGalleryIndex = (currentGalleryIndex - 1 + GALLERY_IMAGES.length) % GALLERY_IMAGES.length; updateGalleryImage(); };
+    document.getElementById('nextGallery').onclick = (e) => { e.stopPropagation(); currentGalleryIndex = (currentGalleryIndex + 1) % GALLERY_IMAGES.length; updateGalleryImage(); };
+    galleryModal.onclick = closeGallery;
+
+    // --- Account Modal ---
+    const accountModal = document.getElementById('accountModal');
+    const accountModalContent = document.getElementById('accountModalContent');
+    const bankAccountsList = document.getElementById('bankAccountsList');
+
+    // Populate Accounts
+    bankAccountsList.innerHTML = BANK_ACCOUNTS.map(acc => `
+         <div class="bg-stone-50 p-4 rounded-xl border border-burgundy/10">
+            <div class="flex justify-between items-center mb-1">
+              <span class="text-sm font-bold text-gray-700">${acc.relation} ${acc.holder}</span>
+              <span class="text-xs text-gray-500">${acc.bank}</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="font-mono text-gray-800 text-sm">${acc.accountNumber}</span>
+              <button onclick="copyToClipboard('${acc.bank} ${acc.accountNumber}', this)" class="text-xs text-burgundy font-bold underline ml-2 hover:text-burgundy-light">복사하기</button>
+            </div>
+         </div>
+       `).join('');
+
+    window.copyToClipboard = function (text, btn) {
+      navigator.clipboard.writeText(text);
+      const originalText = btn.textContent;
+      btn.textContent = "복사완료!";
+      setTimeout(() => btn.textContent = originalText, 2000);
+    };
+
+    document.getElementById('openAccountModal').onclick = () => {
+      accountModal.classList.remove('hidden');
+      accountModal.classList.add('flex');
+      setTimeout(() => {
+        accountModalContent.classList.remove('scale-95', 'opacity-0');
+        accountModalContent.classList.add('scale-100', 'opacity-100');
+      }, 10);
+    };
+
+    function closeAccount() {
+      accountModalContent.classList.remove('scale-100', 'opacity-100');
+      accountModalContent.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        accountModal.classList.add('hidden');
+        accountModal.classList.remove('flex');
+      }, 300);
+    }
+
+    document.getElementById('closeAccountModalBtn').onclick = closeAccount;
+    document.getElementById('closeAccountModalOverlay').onclick = closeAccount;
+
+    // --- Music Toggle ---
+    const musicBtn = document.getElementById('musicToggle');
+    let isPlaying = false;
+    musicBtn.onclick = () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        musicBtn.classList.remove('bg-white/80', 'text-burgundy');
+        musicBtn.classList.add('bg-burgundy', 'text-white');
+        musicBtn.innerHTML = '<i data-lucide="pause" class="w-5 h-5"></i>';
+      } else {
+        musicBtn.classList.add('bg-white/80', 'text-burgundy');
+        musicBtn.classList.remove('bg-burgundy', 'text-white');
+        musicBtn.innerHTML = '<i data-lucide="music" class="w-5 h-5"></i>';
+      }
+      lucide.createIcons();
+      // Audio logic would go here
+    };
+
+    // --- Intersection Observer (Animations) ---
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-in-section').forEach(el => observer.observe(el));
+
+  </script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+
+</html>
