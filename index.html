@@ -92,6 +92,7 @@
       class="fixed top-4 right-4 z-50 p-3 rounded-full shadow-lg backdrop-blur-sm transition-colors duration-300 bg-white/80 text-burgundy">
       <i data-lucide="music" class="w-5 h-5"></i>
     </button>
+    <audio id="bgMusic" src="./imges/Bruno Mars - Marry You (Official Lyric Video).mp3" preload="none"></audio>
 
     <!-- Hero Section -->
     <section class="relative pt-8 pb-12 px-6 flex flex-col items-center fade-in-section">
@@ -158,7 +159,7 @@
     <!-- Calendar -->
     <section class="px-6 py-8 fade-in-section">
       <div class="relative border-t border-b border-burgundy/10 py-10">
-        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-white px-4 text-burgundy">
+        <div class="absolute -top-2 left-1/2 transform -translate-x-1/2 px-4 text-burgundy">
           <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
         </div>
         <div class="grid grid-cols-7 gap-y-2 text-center" id="calendarGrid">
@@ -166,6 +167,7 @@
         </div>
         <div class="text-center mt-6">
           <p class="font-script text-2xl text-burgundy">April 2026</p>
+          <p class="font-casual text-xs text-gray-400 mt-1">2026.04.04.(토)</p>
           <p class="font-casual text-xs text-gray-400 mt-1">SATURDAY 11:00 AM</p>
         </div>
       </div>
@@ -199,7 +201,7 @@
         </div>
         <div class="px-8 pb-8 pt-6 text-center">
           <h2 class="font-script text-3xl text-burgundy mb-4">Location</h2>
-          <p class="font-casual font-bold text-lg text-charcoal">대전 메종드보네르</p>
+          <p class="font-casual font-bold text-lg text-charcoal">대전 메종드보네르 1층</p>
           <p class="font-casual text-sm text-gray-500 mb-6">대전 서구 한밭대로 797</p>
           <a href="https://map.naver.com/p/search/%EB%8C%80%EC%A0%84%20%EB%A9%94%EC%A2%85%EB%93%9C%EB%B3%B4%EB%84%A4%EB%A5%B4"
             target="_blank"
@@ -271,17 +273,7 @@
     </div>
 
     <!-- Sticky Bar -->
-    <div
-      class="fixed bottom-0 left-0 w-full max-w-[480px] mx-auto bg-white/95 backdrop-blur-md border-t border-gray-100 p-3 z-40 flex gap-2">
-      <button onclick="alert('신랑측 연락처 기능은 연동되지 않았습니다.')"
-        class="flex-1 bg-gray-100 text-gray-600 py-3 rounded-full text-sm font-casual font-bold hover:bg-gray-200 transition-colors">
-        신랑측 연락
-      </button>
-      <button onclick="alert('신부측 연락처 기능은 연동되지 않았습니다.')"
-        class="flex-1 bg-burgundy text-white py-3 rounded-full text-sm font-casual font-bold hover:bg-burgundy-light transition-colors shadow-lg shadow-burgundy/20">
-        신부측 연락
-      </button>
-    </div>
+  
 
     <!-- Account Modal -->
     <div id="accountModal" class="fixed inset-0 z-[100] hidden items-center justify-center px-4">
@@ -355,7 +347,11 @@
       "./imges/17.jpg",
     ];
     const BANK_ACCOUNTS = [
+      { relation: "신랑 아버지", holder: "박영준", bank: "국민은행", accountNumber: "73440101026000" },
+      { relation: "신랑 어머니", holder: "양경화", bank: "국민은행", accountNumber: "73440101148418" },
       { relation: "신랑", holder: "박범식", bank: "우리은행", accountNumber: "1002766918931" },
+      { relation: "신부 아버지", holder: "현주원", bank: "농협", accountNumber: "45305056089786" },
+      { relation: "신부 어머니", holder: "이영희", bank: "농협", accountNumber: "45305056089786" },
       { relation: "신부", holder: "현다혜", bank: "카카오뱅크", accountNumber: "3333073121011" },
     ];
     const DAYS_OF_WEEK = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
@@ -409,27 +405,43 @@
       galleryScroll.appendChild(div);
     });
 
-    // Auto Scroll Logic
-    let scrollSpeed = 0.5;
-    function autoScroll() {
-      if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth / 2 && galleryScroll.scrollWidth > 1000) {
-        // Simple reset if needed, but exact loop logic is complex. 
-        // Current React code just resets to 0 when end reached.
-        if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth - galleryScroll.clientWidth) {
-          galleryScroll.scrollLeft = 0;
-        } else {
-          galleryScroll.scrollLeft += scrollSpeed;
-        }
-      } else {
-        if (galleryScroll.scrollLeft >= galleryScroll.scrollWidth - galleryScroll.clientWidth) {
+    // Auto Scroll Logic (mobile-friendly)
+    let scrollSpeed = 0.6;
+    let autoScrollActive = true;
+    let resumeTimer = null;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function stepAutoScroll() {
+      if (!autoScrollActive || prefersReducedMotion) {
+        requestAnimationFrame(stepAutoScroll);
+        return;
+      }
+      const maxScroll = galleryScroll.scrollWidth - galleryScroll.clientWidth;
+      if (maxScroll > 0) {
+        if (galleryScroll.scrollLeft >= maxScroll - 1) {
           galleryScroll.scrollLeft = 0;
         } else {
           galleryScroll.scrollLeft += scrollSpeed;
         }
       }
-      requestAnimationFrame(autoScroll);
+      requestAnimationFrame(stepAutoScroll);
     }
-    setTimeout(() => requestAnimationFrame(autoScroll), 2000);
+
+    function pauseAutoScroll() {
+      autoScrollActive = false;
+      if (resumeTimer) clearTimeout(resumeTimer);
+      resumeTimer = setTimeout(() => {
+        autoScrollActive = true;
+      }, 1500);
+    }
+
+    galleryScroll.addEventListener('touchstart', pauseAutoScroll, { passive: true });
+    galleryScroll.addEventListener('wheel', pauseAutoScroll, { passive: true });
+    galleryScroll.addEventListener('pointerdown', pauseAutoScroll, { passive: true });
+
+    window.addEventListener('load', () => {
+      setTimeout(() => requestAnimationFrame(stepAutoScroll), 500);
+    });
 
     // --- Gallery Modal ---
     const galleryModal = document.getElementById('galleryModal');
@@ -508,9 +520,10 @@
 
     // --- Music Toggle ---
     const musicBtn = document.getElementById('musicToggle');
+    const bgMusic = document.getElementById('bgMusic');
     let isPlaying = false;
-    musicBtn.onclick = () => {
-      isPlaying = !isPlaying;
+
+    function updateMusicButton() {
       if (isPlaying) {
         musicBtn.classList.remove('bg-white/80', 'text-burgundy');
         musicBtn.classList.add('bg-burgundy', 'text-white');
@@ -521,7 +534,23 @@
         musicBtn.innerHTML = '<i data-lucide="music" class="w-5 h-5"></i>';
       }
       lucide.createIcons();
-      // Audio logic would go here
+    }
+
+    bgMusic.loop = true;
+    musicBtn.onclick = async () => {
+      try {
+        if (!isPlaying) {
+          await bgMusic.play();
+          isPlaying = true;
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+        }
+      } catch (err) {
+        // Autoplay may be blocked until user interaction.
+        isPlaying = false;
+      }
+      updateMusicButton();
     };
 
     // --- Intersection Observer (Animations) ---
